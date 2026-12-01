@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <limits>
 
 #include "TestFramework.hpp"
 #include "courier/Parcel.hpp"
@@ -90,4 +91,13 @@ TEST_CASE(courier_can_be_assigned_only_once_and_only_when_created) {
   CHECK_THROWS_AS(q.assignCourier("C1"), std::logic_error);
 }
 
+TEST_CASE(constructor_rejects_non_finite_values) {
+    const double inf = std::numeric_limits<double>::infinity();
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+
+    CHECK_THROWS_AS(Parcel("P1", "A", "B", "Addr", inf, 1.0), std::invalid_argument);
+    CHECK_THROWS_AS(Parcel("P1", "A", "B", "Addr", nan, 1.0), std::invalid_argument);
+    CHECK_THROWS_AS(Parcel("P1", "A", "B", "Addr", 1.0, inf), std::invalid_argument);
+    CHECK_THROWS_AS(Parcel("P1", "A", "B", "Addr", 1.0, nan), std::invalid_argument);
+}
 TEST_MAIN

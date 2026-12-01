@@ -1,6 +1,7 @@
 #include "courier/Parcel.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <stdexcept>
 #include <utility>
 
@@ -18,10 +19,13 @@ Parcel::Parcel(std::string id, std::string sender, std::string recipient, std::s
   if (id_.empty()) throw std::invalid_argument("Parcel id must not be empty");
   if (recipient_.empty()) throw std::invalid_argument("Recipient must not be empty");
   if (address_.empty()) throw std::invalid_argument("Address must not be empty");
-  // Written as !(x > 0) so that NaN is rejected as well
-  if (!(weightKg_ > 0.0)) throw std::invalid_argument("Parcel weight must be positive");
-  if (!(distanceKm_ >= 0.0)) throw std::invalid_argument("Distance must not be negative");
-}
+  // Reject non-finite and invalid numeric values.
+if (!std::isfinite(weightKg_) || weightKg_ <= 0.0)
+    throw std::invalid_argument("Parcel weight must be finite and positive");
+
+if (!std::isfinite(distanceKm_) || distanceKm_ < 0.0)
+    throw std::invalid_argument("Distance must be finite and non-negative");
+      }
 
 ParcelStatus Parcel::status() const { return state_->status(); }
 
