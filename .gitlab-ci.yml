@@ -1,0 +1,10 @@
+# Build the project and run all unit tests on every push
+image: ubuntu:24.04
+
+build-and-test:
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq g++ cmake make > /dev/null
+  script:
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    - cmake --build build -j 4
+    - cd build && ctest --output-on-failure
