@@ -58,7 +58,7 @@ Then run `ctest --output-on-failure`: 7 unit test programs plus the demo smoke t
 **5. Build and Git (1 min)**
 Open `CMakeLists.txt`: C++17, warnings enabled, in-source builds refused, library + app, and each
 `tests/test_*.cpp` automatically becomes a CTest test. Run `git log --oneline` to show one commit
-per feature. `.gitlab-ci.yml` runs the build and tests on every push.
+per feature. The GitHub Actions workflow (`.github/workflows/ci.yml`) builds and tests on Linux and Windows on every push; show the green check mark on GitHub.
 
 **6. Summary (30 s)**
 "Next I would add saving to a file, real distance calculation from addresses, and a

@@ -161,7 +161,7 @@ registered with CTest automatically by `CMakeLists.txt`.
 | `test_delivery_manager` | integration of all parts, runtime strategy swapping, courier release |
 | `app_demo` | smoke test: the full scripted demo must run successfully |
 
-Continuous integration: `.gitlab-ci.yml` builds the project and runs all tests on every push to GitLab.
+Continuous integration: `.github/workflows/ci.yml` (GitHub Actions) builds the project and runs all tests on Linux and Windows on every push.
 
 ## Version control
 
