@@ -166,3 +166,15 @@ Continuous integration: `.github/workflows/ci.yml` (GitHub Actions) builds the p
 ## Version control
 
 Every feature was developed and committed separately (see `git log --oneline`).
+
+## Windows Build Automation
+
+From the project root, run:
+
+    powershell -ExecutionPolicy Bypass -File scripts/build-and-test.ps1
+
+The script configures CMake, builds the application and runs all CTest tests.
+
+## Input Validation
+
+Parcel weights must be finite and positive. Delivery distances must be finite and non-negative. Automated tests cover infinity and NaN edge cases.
