@@ -8,3 +8,5 @@ cmake-build-*/
 *.swp
 
 /docs/generated/
+
+/build-coverage/
