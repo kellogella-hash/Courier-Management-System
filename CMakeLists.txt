@@ -42,18 +42,21 @@ target_link_libraries(courier_core PRIVATE courier_warnings)
 add_executable(courier_app app/main.cpp)
 target_link_libraries(courier_app PRIVATE courier_core courier_warnings)
 
-# Unit tests: every tests/test_*.cpp becomes its own executable registered with CTest
+# GoogleTest unit tests, individually registered with CTest
 if(COURIER_BUILD_TESTS)
   enable_testing()
+  find_package(GTest CONFIG QUIET)
+  if(NOT GTest_FOUND)
+    include(FetchContent)
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_Declare(googletest
+      URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz)
+    FetchContent_MakeAvailable(googletest)
+  endif(DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  include(GoogleTest)
   file(GLOB COURIER_TEST_SOURCES CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/tests/test_*.cpp)
-  foreach(test_source ${COURIER_TEST_SOURCES})
-    get_filename_component(test_name ${test_source} NAME_WE)
-    add_executable(${test_name} ${test_source})
-    target_include_directories(${test_name} PRIVATE ${PROJECT_SOURCE_DIR}/tests)
-    target_link_libraries(${test_name} PRIVATE courier_core courier_warnings)
-    add_test(NAME ${test_name} COMMAND ${test_name})
-  endforeach()
-
-  # Smoke test: the scripted demo of the full application must run successfully
+  add_executable(courier_tests ${COURIER_TEST_SOURCES})
+  target_link_libraries(courier_tests PRIVATE courier_core courier_warnings GTest::gtest_main)
+  gtest_discover_tests(courier_tests DISCOVERY_MODE PRE_TEST)
   add_test(NAME app_demo COMMAND courier_app --demo)
 endif()

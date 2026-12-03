@@ -2,7 +2,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include "TestFramework.hpp"
+#include <gtest/gtest.h>
 #include "courier/PricingStrategy.hpp"
 
 using namespace courier;
@@ -11,35 +11,35 @@ namespace {
 Parcel parcel(double kg, double km) { return Parcel("P1", "A", "B", "Addr", kg, km); }
 }  // namespace
 
-TEST_CASE(standard_price_formula) {
+TEST(Pricing, standard_price_formula) {
   StandardPricing pricing;
-  CHECK_NEAR(pricing.price(parcel(2.0, 10.0)), 6.00, 1e-9);  // 3 + 1 + 2
-  CHECK_NEAR(pricing.price(parcel(1.0, 0.0)), 3.50, 1e-9);   // 3 + 0.5 + 0
+  ASSERT_NEAR(pricing.price(parcel(2.0, 10.0)), 6.00, 1e-9);  // 3 + 1 + 2
+  ASSERT_NEAR(pricing.price(parcel(1.0, 0.0)), 3.50, 1e-9);   // 3 + 0.5 + 0
 }
 
-TEST_CASE(express_price_formula) {
+TEST(Pricing, express_price_formula) {
   ExpressPricing pricing;
-  CHECK_NEAR(pricing.price(parcel(2.0, 10.0)), 14.00, 1e-9);  // 6 * 1.5 + 5
+  ASSERT_NEAR(pricing.price(parcel(2.0, 10.0)), 14.00, 1e-9);  // 6 * 1.5 + 5
 }
 
-TEST_CASE(same_day_price_formula) {
+TEST(Pricing, same_day_price_formula) {
   SameDayPricing pricing;
-  CHECK_NEAR(pricing.price(parcel(2.0, 10.0)), 22.00, 1e-9);  // 6 * 2 + 10
+  ASSERT_NEAR(pricing.price(parcel(2.0, 10.0)), 22.00, 1e-9);  // 6 * 2 + 10
 }
 
-TEST_CASE(same_day_is_limited_to_50_km) {
+TEST(Pricing, same_day_is_limited_to_50_km) {
   SameDayPricing pricing;
-  CHECK_NEAR(pricing.price(parcel(1.0, 50.0)), 37.00, 1e-9);  // exactly at the limit is OK
-  CHECK_THROWS_AS(pricing.price(parcel(1.0, 50.5)), std::domain_error);
+  ASSERT_NEAR(pricing.price(parcel(1.0, 50.0)), 37.00, 1e-9);  // exactly at the limit is OK
+  ASSERT_THROW(pricing.price(parcel(1.0, 50.5)), std::domain_error);
 }
 
-TEST_CASE(prices_are_rounded_to_cents) {
+TEST(Pricing, prices_are_rounded_to_cents) {
   StandardPricing pricing;
   // 3 + 0.5*0.333 + 0.2*0.333 = 3.2331 -> 3.23
-  CHECK_NEAR(pricing.price(parcel(0.333, 0.333)), 3.23, 1e-9);
+  ASSERT_NEAR(pricing.price(parcel(0.333, 0.333)), 3.23, 1e-9);
 }
 
-TEST_CASE(strategies_are_interchangeable_through_the_interface) {
+TEST(Pricing, strategies_are_interchangeable_through_the_interface) {
   std::vector<std::unique_ptr<PricingStrategy>> strategies;
   strategies.push_back(std::make_unique<StandardPricing>());
   strategies.push_back(std::make_unique<ExpressPricing>());
@@ -49,10 +49,8 @@ TEST_CASE(strategies_are_interchangeable_through_the_interface) {
   double previous = 0.0;
   for (const auto& strategy : strategies) {
     const double price = strategy->price(p);
-    CHECK(price > previous);  // each service level costs more than the previous one
+    ASSERT_TRUE(price > previous);  // each service level costs more than the previous one
     previous = price;
   }
-  CHECK_EQ(strategies[1]->name(), std::string("Express"));
+  ASSERT_EQ(strategies[1]->name(), std::string("Express"));
 }
-
-TEST_MAIN

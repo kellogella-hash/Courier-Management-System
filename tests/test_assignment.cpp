@@ -1,7 +1,7 @@
 #include <memory>
 #include <vector>
 
-#include "TestFramework.hpp"
+#include <gtest/gtest.h>
 #include "courier/AssignmentStrategy.hpp"
 #include "courier/CourierFactory.hpp"
 
@@ -16,43 +16,41 @@ struct Fleet {
 };
 }  // namespace
 
-TEST_CASE(least_loaded_prefers_the_emptiest_courier) {
+TEST(Assignment, least_loaded_prefers_the_emptiest_courier) {
   Fleet fleet;
   fleet.bike->addParcel("X1");  // bike 1/3 full, van 0/30, drone 0/1
   Parcel p("P1", "A", "B", "Addr", 1.0, 5.0);
   LeastLoadedAssignment strategy;
   Courier* chosen = strategy.choose(p, {fleet.bike.get(), fleet.van.get()});
-  CHECK(chosen == fleet.van.get());
+  ASSERT_TRUE(chosen == fleet.van.get());
 }
 
-TEST_CASE(least_loaded_uses_load_ratio_not_absolute_load) {
+TEST(Assignment, least_loaded_uses_load_ratio_not_absolute_load) {
   Fleet fleet;
   fleet.bike->addParcel("X1");  // 1/3 = 0.33
   for (int i = 0; i < 15; ++i) fleet.van->addParcel("V" + std::to_string(i));  // 15/30 = 0.5
   Parcel p("P1", "A", "B", "Addr", 1.0, 5.0);
   LeastLoadedAssignment strategy;
-  CHECK(strategy.choose(p, {fleet.bike.get(), fleet.van.get()}) == fleet.bike.get());
+  ASSERT_TRUE(strategy.choose(p, {fleet.bike.get(), fleet.van.get()}) == fleet.bike.get());
 }
 
-TEST_CASE(strategies_skip_couriers_that_cannot_carry_the_parcel) {
+TEST(Assignment, strategies_skip_couriers_that_cannot_carry_the_parcel) {
   Fleet fleet;
   Parcel heavy("P1", "A", "B", "Addr", 50.0, 20.0);  // only the van can take it
-  CHECK(LeastLoadedAssignment().choose(heavy, fleet.all()) == fleet.van.get());
-  CHECK(FastestDeliveryAssignment().choose(heavy, fleet.all()) == fleet.van.get());
+  ASSERT_TRUE(LeastLoadedAssignment().choose(heavy, fleet.all()) == fleet.van.get());
+  ASSERT_TRUE(FastestDeliveryAssignment().choose(heavy, fleet.all()) == fleet.van.get());
 }
 
-TEST_CASE(fastest_prefers_the_drone_for_small_nearby_parcels) {
+TEST(Assignment, fastest_prefers_the_drone_for_small_nearby_parcels) {
   Fleet fleet;
   Parcel small("P1", "A", "B", "Addr", 1.0, 5.0);
-  CHECK(FastestDeliveryAssignment().choose(small, fleet.all()) == fleet.drone.get());
+  ASSERT_TRUE(FastestDeliveryAssignment().choose(small, fleet.all()) == fleet.drone.get());
 }
 
-TEST_CASE(returns_nullptr_when_nobody_can_carry) {
+TEST(Assignment, returns_nullptr_when_nobody_can_carry) {
   Fleet fleet;
   Parcel huge("P1", "A", "B", "Addr", 900.0, 20.0);
-  CHECK(LeastLoadedAssignment().choose(huge, fleet.all()) == nullptr);
-  CHECK(FastestDeliveryAssignment().choose(huge, fleet.all()) == nullptr);
-  CHECK(LeastLoadedAssignment().choose(huge, {}) == nullptr);
+  ASSERT_TRUE(LeastLoadedAssignment().choose(huge, fleet.all()) == nullptr);
+  ASSERT_TRUE(FastestDeliveryAssignment().choose(huge, fleet.all()) == nullptr);
+  ASSERT_TRUE(LeastLoadedAssignment().choose(huge, {}) == nullptr);
 }
-
-TEST_MAIN
