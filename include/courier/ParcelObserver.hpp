@@ -13,7 +13,16 @@ class Parcel;
 // attaches itself to a Parcel. The Parcel does not know the concrete types.
 class ParcelObserver {
  public:
+  /**
+   * @brief Destroys the polymorphic object.
+   */
   virtual ~ParcelObserver() = default;
+  /**
+   * @brief Handles a successful parcel status transition.
+   * @param parcel Parcel being processed.
+   * @param from Previous parcel status.
+   * @param to New parcel status.
+   */
   virtual void onStatusChanged(const Parcel& parcel, ParcelStatus from, ParcelStatus to) = 0;
 };
 

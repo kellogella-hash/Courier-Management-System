@@ -13,8 +13,20 @@ namespace courier {
 // "pricing mode" flag. Each algorithm is a small class that is tested on its own.
 class PricingStrategy {
  public:
+  /**
+   * @brief Destroys the polymorphic object.
+   */
   virtual ~PricingStrategy() = default;
+  /**
+   * @brief Returns the name of this object.
+   * @return Display name of the strategy.
+   */
   virtual std::string name() const = 0;
+  /**
+   * @brief Calculates the delivery price using this pricing policy.
+   * @param parcel Parcel being processed.
+   * @return Price in euros, rounded to cents.
+   */
   virtual double price(const Parcel& parcel) const = 0;  // EUR, rounded to cents
 };
 
@@ -25,14 +37,32 @@ class StandardPricing final : public PricingStrategy {
   static constexpr double kPerKg = 0.5;
   static constexpr double kPerKm = 0.2;
 
+  /**
+   * @brief Returns the name of this object.
+   * @return Display name of the strategy.
+   */
   std::string name() const override { return "Standard"; }
+  /**
+   * @brief Calculates the delivery price using this pricing policy.
+   * @param parcel Parcel being processed.
+   * @return Price in euros, rounded to cents.
+   */
   double price(const Parcel& parcel) const override;
 };
 
 // Standard price x 1.5 + 5.00 EUR priority fee
 class ExpressPricing final : public PricingStrategy {
  public:
+  /**
+   * @brief Returns the name of this object.
+   * @return Display name of the strategy.
+   */
   std::string name() const override { return "Express"; }
+  /**
+   * @brief Calculates the delivery price using this pricing policy.
+   * @param parcel Parcel being processed.
+   * @return Price in euros, rounded to cents.
+   */
   double price(const Parcel& parcel) const override;
 
  private:
@@ -45,7 +75,16 @@ class SameDayPricing final : public PricingStrategy {
  public:
   static constexpr double kMaxDistanceKm = 50.0;
 
+  /**
+   * @brief Returns the name of this object.
+   * @return Display name of the strategy.
+   */
   std::string name() const override { return "Same-day"; }
+  /**
+   * @brief Calculates the delivery price using this pricing policy.
+   * @param parcel Parcel being processed.
+   * @return Price in euros, rounded to cents.
+   */
   double price(const Parcel& parcel) const override;
 
  private:

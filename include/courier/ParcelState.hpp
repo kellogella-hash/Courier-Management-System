@@ -22,53 +22,124 @@ class InvalidTransition : public std::logic_error {
 // and adding a new state does not require touching the Parcel class.
 class ParcelState {
  public:
+  /**
+   * @brief Destroys the polymorphic object.
+   */
   virtual ~ParcelState() = default;
 
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   virtual ParcelStatus status() const = 0;
 
   // Defaults reject the action; concrete states override what they allow.
+  /**
+   * @brief Performs the pickup transition.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   virtual std::unique_ptr<ParcelState> pickUp() const;
+  /**
+   * @brief Performs the transition to in-transit status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   virtual std::unique_ptr<ParcelState> startTransit() const;
+  /**
+   * @brief Performs the transition to delivered status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   virtual std::unique_ptr<ParcelState> deliver() const;
+  /**
+   * @brief Performs the transition to failed status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   virtual std::unique_ptr<ParcelState> fail() const;
 
  protected:
+  /**
+   * @brief Rejects an action that is illegal in the current state.
+   * @param action Name of the rejected action.
+   */
   [[noreturn]] void reject(const std::string& action) const;
 };
 
 // Created -> PickedUp, or Failed
 class CreatedState final : public ParcelState {
  public:
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   ParcelStatus status() const override;
+  /**
+   * @brief Performs the pickup transition.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> pickUp() const override;
+  /**
+   * @brief Performs the transition to failed status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> fail() const override;
 };
 
 // PickedUp -> InTransit, or Failed
 class PickedUpState final : public ParcelState {
  public:
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   ParcelStatus status() const override;
+  /**
+   * @brief Performs the transition to in-transit status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> startTransit() const override;
+  /**
+   * @brief Performs the transition to failed status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> fail() const override;
 };
 
 // InTransit -> Delivered, or Failed
 class InTransitState final : public ParcelState {
  public:
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   ParcelStatus status() const override;
+  /**
+   * @brief Performs the transition to delivered status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> deliver() const override;
+  /**
+   * @brief Performs the transition to failed status.
+   * @return Owning pointer to the next state if the transition is permitted.
+   */
   std::unique_ptr<ParcelState> fail() const override;
 };
 
 // Terminal state: no further transitions.
 class DeliveredState final : public ParcelState {
  public:
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   ParcelStatus status() const override;
 };
 
 // Terminal state: no further transitions.
 class FailedState final : public ParcelState {
  public:
+  /**
+   * @brief Reports the current lifecycle status.
+   * @return Parcel status.
+   */
   ParcelStatus status() const override;
 };
 
