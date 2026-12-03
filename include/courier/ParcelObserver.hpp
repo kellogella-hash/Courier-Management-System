@@ -11,6 +11,7 @@ class Parcel;
 // Anything that wants to react to a parcel's status changes (customer
 // notifications, logging, statistics, ...) implements this interface and
 // attaches itself to a Parcel. The Parcel does not know the concrete types.
+/** @brief Interface for observers of parcel status changes. */
 class ParcelObserver {
  public:
   /**

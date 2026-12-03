@@ -16,6 +16,7 @@ namespace courier {
 //   its current ParcelState object.
 // - It is the SUBJECT of the Observer pattern: attached observers are told
 //   about every successful status change.
+/** @brief Represents a shipment and manages its lifecycle. */
 class Parcel {
  public:
   /**

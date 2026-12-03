@@ -1,0 +1,16 @@
+PROJECT_NAME           = "Courier Management System"
+PROJECT_BRIEF          = "C++ courier and parcel delivery management system"
+OUTPUT_DIRECTORY       = docs/generated
+INPUT                  = include/courier src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.hpp *.cpp
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+HAVE_DOT               = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+QUIET                  = YES

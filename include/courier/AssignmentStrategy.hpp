@@ -13,6 +13,7 @@ namespace courier {
 // choose() returns the best courier that can carry the parcel, or nullptr if
 // none of them can. It does not modify anything; DeliveryManager performs the
 // actual assignment.
+/** @brief Interface for interchangeable courier assignment policies. */
 class AssignmentStrategy {
  public:
   /**
@@ -34,6 +35,7 @@ class AssignmentStrategy {
 };
 
 // Spreads work evenly: picks the courier with the lowest load / capacity ratio.
+/** @brief Selects an eligible courier with the lowest load ratio. */
 class LeastLoadedAssignment final : public AssignmentStrategy {
  public:
   /**
@@ -51,6 +53,7 @@ class LeastLoadedAssignment final : public AssignmentStrategy {
 };
 
 // Minimises delivery time: picks the courier with the shortest estimated trip.
+/** @brief Selects an eligible courier with the shortest estimated delivery time. */
 class FastestDeliveryAssignment final : public AssignmentStrategy {
  public:
   /**

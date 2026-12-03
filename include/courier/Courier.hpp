@@ -20,6 +20,7 @@ std::string toString(VehicleType type);
 // Abstract courier. Concrete couriers differ only in their vehicle limits,
 // which they provide by overriding the pure virtual functions below.
 // Couriers are created through CourierFactory.
+/** @brief Base class for delivery vehicles and their parcel loads. */
 class Courier {
  public:
   /**
@@ -113,6 +114,7 @@ class Courier {
   std::vector<std::string> parcelIds_;
 };
 
+/** @brief Represents a bicycle courier. */
 class BikeCourier final : public Courier {
  public:
   using Courier::Courier;
@@ -143,6 +145,7 @@ class BikeCourier final : public Courier {
   std::size_t capacity() const override { return 3; }
 };
 
+/** @brief Represents a van courier. */
 class VanCourier final : public Courier {
  public:
   using Courier::Courier;
@@ -173,6 +176,7 @@ class VanCourier final : public Courier {
   std::size_t capacity() const override { return 30; }
 };
 
+/** @brief Represents a drone courier. */
 class DroneCourier final : public Courier {
  public:
   using Courier::Courier;

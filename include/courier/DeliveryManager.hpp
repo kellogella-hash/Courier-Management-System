@@ -21,6 +21,7 @@ namespace courier {
 // its courier).
 //
 // Unknown ids throw std::out_of_range.
+/** @brief Coordinates parcel creation, assignment and delivery operations. */
 class DeliveryManager {
  public:
   /**

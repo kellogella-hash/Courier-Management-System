@@ -14,6 +14,7 @@ namespace courier {
 // Sends a (simulated) message to the recipient on every status change.
 // In a real system this would send an SMS or e-mail; here it writes to a stream,
 // which also makes it easy to test.
+/** @brief Sends customer notifications when parcel status changes. */
 class CustomerNotifier final : public ParcelObserver {
  public:
   /**
@@ -40,6 +41,7 @@ class CustomerNotifier final : public ParcelObserver {
 };
 
 // Keeps an audit trail of every transition, e.g. "P1: Created -> Picked up".
+/** @brief Records parcel status changes. */
 class DeliveryLog final : public ParcelObserver {
  public:
   /**

@@ -6,3 +6,5 @@ cmake-build-*/
 *.o
 *.a
 *.swp
+
+/docs/generated/

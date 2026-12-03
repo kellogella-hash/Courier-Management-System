@@ -11,6 +11,7 @@ namespace courier {
 // DeliveryManager holds a PricingStrategy and can swap it at runtime
 // (e.g. switch the whole shop to express pricing) without any if/else on a
 // "pricing mode" flag. Each algorithm is a small class that is tested on its own.
+/** @brief Interface for interchangeable parcel pricing strategies. */
 class PricingStrategy {
  public:
   /**
@@ -31,10 +32,14 @@ class PricingStrategy {
 };
 
 // 3.00 EUR base + 0.50 EUR/kg + 0.20 EUR/km
+/** @brief Calculates standard delivery charges. */
 class StandardPricing final : public PricingStrategy {
  public:
+ /** @brief Fixed base fee for standard delivery. */
   static constexpr double kBaseFee = 3.0;
+  /** @brief Additional delivery charge per kilogram. */
   static constexpr double kPerKg = 0.5;
+  /** @brief Additional delivery charge per kilometre. */
   static constexpr double kPerKm = 0.2;
 
   /**
@@ -51,6 +56,7 @@ class StandardPricing final : public PricingStrategy {
 };
 
 // Standard price x 1.5 + 5.00 EUR priority fee
+/** @brief Calculates express delivery charges. */
 class ExpressPricing final : public PricingStrategy {
  public:
   /**
@@ -71,8 +77,10 @@ class ExpressPricing final : public PricingStrategy {
 
 // Standard price x 2 + 10.00 EUR; only available up to 50 km
 // (throws std::domain_error beyond that).
+/** @brief Calculates pricing for same-day parcel deliveries. */
 class SameDayPricing final : public PricingStrategy {
  public:
+  /** @brief Maximum distance in kilometres for same-day delivery. */
   static constexpr double kMaxDistanceKm = 50.0;
 
   /**

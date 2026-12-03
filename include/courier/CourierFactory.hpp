@@ -13,6 +13,7 @@ namespace courier {
 // Client code asks for "a van courier" and gets back a std::unique_ptr<Courier>,
 // so it depends only on the abstract Courier interface. Adding a new vehicle
 // type means adding one class and one line here; no client code changes.
+/** @brief Creates couriers of the requested vehicle type. */
 class CourierFactory {
  public:
   /**

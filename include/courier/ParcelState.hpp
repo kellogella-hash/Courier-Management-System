@@ -9,6 +9,7 @@
 namespace courier {
 
 // Thrown when an action is not allowed in the parcel's current state.
+/** @brief Exception raised when a parcel action is not permitted. */
 class InvalidTransition : public std::logic_error {
  public:
   using std::logic_error::logic_error;
@@ -20,6 +21,7 @@ class InvalidTransition : public std::logic_error {
 // returns the next state; an illegal one throws InvalidTransition. The Parcel
 // (the "context") only delegates, so it contains no if/switch on its status,
 // and adding a new state does not require touching the Parcel class.
+/** @brief Interface defining parcel lifecycle transitions. */
 class ParcelState {
  public:
   /**
@@ -64,6 +66,7 @@ class ParcelState {
 };
 
 // Created -> PickedUp, or Failed
+/** @brief Represents a newly created parcel. */
 class CreatedState final : public ParcelState {
  public:
   /**
@@ -84,6 +87,7 @@ class CreatedState final : public ParcelState {
 };
 
 // PickedUp -> InTransit, or Failed
+/** @brief Represents a parcel collected by a courier. */
 class PickedUpState final : public ParcelState {
  public:
   /**
@@ -104,6 +108,7 @@ class PickedUpState final : public ParcelState {
 };
 
 // InTransit -> Delivered, or Failed
+/** @brief Represents a parcel being transported. */
 class InTransitState final : public ParcelState {
  public:
   /**
@@ -124,6 +129,7 @@ class InTransitState final : public ParcelState {
 };
 
 // Terminal state: no further transitions.
+/** @brief Represents a successfully delivered parcel. */
 class DeliveredState final : public ParcelState {
  public:
   /**
@@ -134,6 +140,7 @@ class DeliveredState final : public ParcelState {
 };
 
 // Terminal state: no further transitions.
+/** @brief Represents a failed delivery. */
 class FailedState final : public ParcelState {
  public:
   /**
